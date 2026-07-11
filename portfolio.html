@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mikel Loret de Mola — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12172B;
+    --ink-2:#1B2140;
+    --paper:#F7F5EF;
+    --amber:#E8A33D;
+    --teal:#4FA3A0;
+    --text-light:#EDEAE0;
+    --text-muted:#A9AFC7;
+    --text-dark:#1B1F2E;
+    --line: rgba(237,234,224,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text-light);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; margin:0; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+  section{padding:96px 0;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,23,43,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .nav-name{font-size:15px; font-weight:600;}
+  .nav-links{display:flex; gap:28px; font-size:14px; color:var(--text-muted);}
+  .nav-links a{text-decoration:none; transition:color .2s;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--amber); outline:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:120px 0 100px; overflow:hidden;}
+  .hero-grid{position:absolute; inset:0; z-index:0; opacity:0.5;}
+  .hero .wrap{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--teal);
+    letter-spacing:0.06em; margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(38px,6vw,64px); font-weight:700; color:var(--paper);
+    max-width:780px; line-height:1.08;
+  }
+  .hero h1 span{color:var(--amber);}
+  .hero p.lede{
+    max-width:580px; margin-top:26px; font-size:17px; color:var(--text-muted);
+  }
+  .hero-cta{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace; font-size:13.5px;
+    padding:12px 22px; border-radius:2px; text-decoration:none;
+    border:1px solid var(--line); transition:all .2s;
+  }
+  .btn-primary{background:var(--amber); color:var(--ink); border-color:var(--amber); font-weight:500;}
+  .btn-primary:hover{background:#f3b45f;}
+  .btn-ghost{color:var(--text-light);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* ---------- SECTION LABELS ---------- */
+  .sec-label{
+    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--teal);
+    margin-bottom:10px; display:block;
+  }
+  .sec-title{font-size:clamp(26px,3.4vw,36px); color:var(--paper); margin-bottom:44px;}
+
+  /* ---------- ABOUT ---------- */
+  #about{border-top:1px solid var(--line);}
+  .about-layout{display:grid; grid-template-columns:1fr 1.4fr; gap:56px; align-items:start;}
+  .about-layout p{color:var(--text-muted); font-size:15.5px;}
+  .fact-list{list-style:none; padding:0; margin:0; font-family:'JetBrains Mono',monospace; font-size:13.5px;}
+  .fact-list li{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line); color:var(--text-muted);}
+  .fact-list li b{color:var(--text-light); font-weight:500;}
+
+  /* ---------- SKILLS MATRIX ---------- */
+  #skills{background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .matrix{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+  }
+  .cell{
+    background:var(--ink-2); padding:22px 18px; transition:background .2s;
+  }
+  .cell:hover{background:rgba(232,163,61,0.08);}
+  .cell .idx{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal); display:block; margin-bottom:8px;}
+  .cell .skill-name{font-size:15px; font-weight:500; color:var(--text-light);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 44px 36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-5.5px; top:4px; width:10px; height:10px;
+    background:var(--amber); border-radius:1px; transform:rotate(45deg);
+  }
+  .tl-date{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--teal); display:block; margin-bottom:6px;}
+  .tl-role{font-size:19px; font-weight:600; color:var(--paper); font-family:'Space Grotesk',sans-serif;}
+  .tl-org{font-size:14px; color:var(--text-muted); font-style:italic; margin-bottom:10px; display:block;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--text-muted); font-size:14.5px;}
+  .tl-item li{margin-bottom:5px;}
+
+  /* ---------- PROJECTS ---------- */
+  #projects{background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .proj-card{
+    background:var(--ink); border:1px solid var(--line); padding:30px;
+    display:flex; flex-direction:column; gap:14px; transition:border-color .2s, transform .2s;
+  }
+  .proj-card:hover{border-color:var(--amber); transform:translateY(-3px);}
+  .proj-tag{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--amber); letter-spacing:0.04em;}
+  .proj-card h3{font-size:19px; color:var(--paper);}
+  .proj-card p{font-size:14px; color:var(--text-muted); margin:0;}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px;}
+  .proj-stack span{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-muted);
+    border:1px solid var(--line); padding:4px 9px; border-radius:2px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    border:1px solid var(--line); padding:28px 32px; display:flex;
+    justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;
+  }
+  .edu-card + .edu-card{margin-top:16px;}
+  .edu-card h3{font-size:18px; color:var(--paper);}
+  .edu-card span.school{color:var(--text-muted); font-size:14px;}
+  .edu-card .when{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--teal); white-space:nowrap;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  #contact{text-align:center;}
+  #contact h2{font-size:clamp(28px,4vw,42px); color:var(--paper); max-width:640px; margin:0 auto 20px;}
+  #contact p{color:var(--text-muted); max-width:480px; margin:0 auto 36px;}
+  .contact-row{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+  footer{border-top:1px solid var(--line); padding:32px 0; text-align:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-muted);}
+
+  @media (max-width:720px){
+    .about-layout{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    section{padding:64px 0;}
+  }
+
+  :focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="nav-name mono">M. LORET DE MOLA</span>
+    <div class="nav-links">
+      <a href="#about">Sobre mí</a>
+      <a href="#skills">Habilidades</a>
+      <a href="#experience">Experiencia</a>
+      <a href="#projects">Proyectos</a>
+      <a href="#contact">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-grid" viewBox="0 0 1040 560" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(237,234,224,0.05)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="1040" height="560" fill="url(#grid)"/>
+    <polyline points="0,480 80,440 160,455 240,380 320,400 400,300 480,330 560,220 640,250 720,150 800,180 880,90 960,120 1040,40"
+      fill="none" stroke="#E8A33D" stroke-width="2" opacity="0.55"/>
+    <polyline points="0,300 90,320 180,270 270,290 360,230 450,260 540,180 630,210 720,140 810,170 900,110 1040,150"
+      fill="none" stroke="#4FA3A0" stroke-width="2" opacity="0.4"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">PORTAFOLIO — DATA SCIENCE &amp; MATEMÁTICAS APLICADAS</span>
+    <h1>Convierto datos en decisiones,<br>con <span>rigor matemático</span> como punto de partida.</h1>
+    <p class="lede">Estudiante de Ciencia de Datos y Matemáticas Aplicadas en el ITAM (CDMX). Me interesa el análisis cuantitativo, el modelado estadístico y construir soluciones claras a partir de datos reales.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">Ver proyectos</a>
+      <a class="btn btn-ghost" href="#contact">Contactarme</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <span class="sec-label">01 — SOBRE MÍ</span>
+    <h2 class="sec-title">Perfil</h2>
+    <div class="about-layout">
+      <ul class="fact-list">
+        <li>Ubicación <b>CDMX, México</b></li>
+        <li>Universidad <b>ITAM</b></li>
+        <li>Programa <b>Ciencia de Datos &amp; Mat. Aplicadas</b></li>
+        <li>Semestre <b>4to</b></li>
+        <li>Idiomas <b>Español / Inglés (C2)</b></li>
+        <li>Disponibilidad <b>Medio tiempo</b></li>
+      </ul>
+      <p>
+        Perfil analítico con enfoque en el uso de métodos cuantitativos y pensamiento computacional
+        para resolver problemas complejos. Tengo experiencia integrando matemáticas, análisis de datos
+        y modelado para estructurar soluciones claras y replicables. Me interesan los entornos donde el
+        rigor matemático, la toma de decisiones basada en datos y el impacto real convergen — y disfruto
+        comunicar resultados técnicos de forma precisa y comprensible, tanto en investigación como en
+        docencia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="sec-label">02 — HABILIDADES</span>
+    <h2 class="sec-title">Stack técnico</h2>
+    <div class="matrix">
+      <div class="cell"><span class="idx">01</span><span class="skill-name">Python</span></div>
+      <div class="cell"><span class="idx">02</span><span class="skill-name">SQL / PostgreSQL</span></div>
+      <div class="cell"><span class="idx">03</span><span class="skill-name">Java</span></div>
+      <div class="cell"><span class="idx">04</span><span class="skill-name">JavaScript</span></div>
+      <div class="cell"><span class="idx">05</span><span class="skill-name">Excel avanzado</span></div>
+      <div class="cell"><span class="idx">06</span><span class="skill-name">Matplotlib</span></div>
+      <div class="cell"><span class="idx">07</span><span class="skill-name">Análisis estadístico</span></div>
+      <div class="cell"><span class="idx">08</span><span class="skill-name">Modelado de datos</span></div>
+      <div class="cell"><span class="idx">09</span><span class="skill-name">Resolución de problemas</span></div>
+      <div class="cell"><span class="idx">10</span><span class="skill-name">Trabajo en equipo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="sec-label">03 — EXPERIENCIA</span>
+    <h2 class="sec-title">Trayectoria</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-date">2024-08 — Presente</span>
+        <span class="tl-role">Tutor</span>
+        <span class="tl-org">CDMX</span>
+        <ul>
+          <li>Tutorías personalizadas a estudiantes de secundaria y preparatoria, presencial y virtual.</li>
+          <li>Diseño de planes de estudio adaptados a necesidades individuales.</li>
+          <li>Seguimiento del progreso académico y comunicación con padres de familia.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2024-08 — 2024-12</span>
+        <span class="tl-role">Asistente de Profesor de Matemáticas</span>
+        <span class="tl-org">Peterson School, CDMX</span>
+        <ul>
+          <li>Apoyo en la impartición de clases y preparación de material didáctico.</li>
+          <li>Tutorías individuales y grupales para reforzar conceptos clave.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2023-04 — 2024-12</span>
+        <span class="tl-role">Intern</span>
+        <span class="tl-org">EEAMO, Boston</span>
+        <ul>
+          <li>Colaboración en el programa <em>Summer of Science</em> con estudiantes de posgrado y doctorado.</li>
+          <li>Apoyo en proyectos de investigación con impacto social en comunidades indígenas mexicanas.</li>
+          <li>Presentación de resultados en la conferencia EEAMO 2023–2024, Boston.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <span class="sec-label">04 — PROYECTOS</span>
+    <h2 class="sec-title">Trabajo aplicado</h2>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <span class="proj-tag">ANÁLISIS FINANCIERO</span>
+        <h3>Análisis de Ford Motor Company</h3>
+        <p>Evaluación de la salud financiera de Ford (2022–2025) mediante siete razones financieras clave, con presentación de resultados y modelo de soporte en Excel.</p>
+        <div class="proj-stack"><span>Excel</span><span>PowerPoint</span><span>Análisis de razones</span></div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">BASES DE DATOS</span>
+        <h3>Base de datos NFL</h3>
+        <p>Diseño de modelo entidad-relación y exportación a PostgreSQL para un proyecto de equipo, con presentación final de la arquitectura y hallazgos.</p>
+        <div class="proj-stack"><span>PostgreSQL</span><span>Modelado ER</span><span>Trabajo en equipo</span></div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">SQL &amp; DISEÑO DE ESQUEMAS</span>
+        <h3>Esquema de datos Panini FIFA 2026</h3>
+        <p>Guía de estudio integral construida sobre un esquema relacional propio: DDL/DML, normalización hasta 4NF/BCNF y funciones de ventana.</p>
+        <div class="proj-stack"><span>SQL</span><span>Normalización</span><span>Window functions</span></div>
+      </div>
+      <div class="proj-card">
+        <span class="proj-tag">INVESTIGACIÓN</span>
+        <h3>Investigación social — EEAMO Summer of Science</h3>
+        <p>Colaboración en investigación con impacto en comunidades indígenas mexicanas junto a estudiantes de posgrado, con presentación de resultados en conferencia.</p>
+        <div class="proj-stack"><span>Investigación</span><span>Análisis de datos</span><span>Comunicación de resultados</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <span class="sec-label">05 — EDUCACIÓN</span>
+    <h2 class="sec-title">Formación</h2>
+    <div class="edu-card">
+      <div>
+        <h3>Bachelor of Science: Data Science</h3>
+        <span class="school">ITAM</span>
+      </div>
+      <span class="when">Esperado 2029-05</span>
+    </div>
+    <div class="edu-card">
+      <div>
+        <h3>Associate of Applied Science: Applied Mathematics</h3>
+        <span class="school">ITAM</span>
+      </div>
+      <span class="when">Esperado 2029-05</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>¿Buscas a alguien con pensamiento cuantitativo para tu equipo?</h2>
+    <p>Disponible medio tiempo mientras continúo mis estudios en ITAM. Escríbeme, con gusto platicamos.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:loretmikel@gmail.com">loretmikel@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+525535667928">+52 55 3566 7928</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  MIKEL LORET DE MOLA — CDMX, MÉXICO
+</footer>
+
+</body>
+</html>
